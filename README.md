@@ -1,0 +1,102 @@
+<img src="assets/logo.png" width="112" height="112" alt="Martin logo">
+
+# Martin
+
+Decide whether another RPC attempt fits the remaining end-to-end deadline. This Blyx workflow framework is part of the graphql, rpc and http collection.
+
+Resetting a timeout at each hop lets a retry outlive its caller. Subtract already-spent time and the coming backoff. [gRPC, deadline propagation](https://grpc.io/docs/guides/deadlines/)
+
+## Install and run
+
+Install [Blyx 0.2.1](https://www.blyx-lang.space/download) with a Rust toolchain and host linker for native builds.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-martin.git
+cd blyx-martin
+blyxc native-run example.blyx
+blyxc native-run tests.blyx
+```
+
+[Run the editable browser example](https://www.blyx-lang.space/play?example=package-martin) · [Package page](https://www.blyx-lang.space/packages/martin) · [Handbook](https://doc.blyx-lang.space/guide/martin)
+
+## Import the module
+
+Run this in the directory containing your application's entry file.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-martin.git vendor/martin
+```
+
+```blyx
+use vendor::martin::martin;
+
+fn main() {
+    let budget = 100.0;
+    let stages = [20, 30];
+    let wait = 10.0;
+    let minimum = 35.0;
+    let status = 14.0;
+    let idempotent = 1.0;
+    let attempts = 1.0;
+    let limit = 3.0;
+    let result = martin_retry(budget, stages, wait, minimum, status, idempotent, attempts, limit);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
+```
+
+Expected output
+
+```text
+1
+40
+2
+```
+
+## API
+
+`martin_retry(budget, stages, wait, minimum, status, idempotent, attempts, limit)`
+
+Returns [retry now or after wait, attempt budget after wait, attempts left]. The minimum is the shortest useful child duration. Invalid arguments and nonfinite results return an empty vector. Integers carried in numeric vectors use the exact range from −(2^53−1) to 2^53−1.
+
+| Argument | Domain |
+| --- | --- |
+| budget | A nonnegative finite number |
+| stages | Vector of values, each a nonnegative finite number |
+| wait | A nonnegative finite number |
+| minimum | A positive finite number |
+| status | A nonnegative exact integer |
+| idempotent | A nonnegative exact integer |
+| attempts | A nonnegative exact integer |
+| limit | A positive exact integer |
+
+## Run the command-line project
+
+Run the example with your own numbers. Vector arguments accept up to 16 comma-separated entries; use `[]` for an empty vector. The imported API accepts longer vectors. Invalid arguments return a nonzero exit status.
+
+```sh
+blyxc native-run project.blyx -- 100 "20,30" 10 35 14 1 1 3
+```
+
+## Libraries
+
+- [DeadlinePath](https://github.com/Rahulchaube1/blyx-deadlinepath/tree/v0.1.0) — Propagate a parent time budget across elapsed RPC stages.
+- [StatusRetry](https://github.com/Rahulchaube1/blyx-statusretry/tree/v0.1.0) — Check a conservative retry policy for selected gRPC status codes.
+
+This release includes identical copies of both library modules so a tagged clone can build offline.
+
+## Verification and contributions
+
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-martin/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+
+## Connect with Rahul Chaube
+
+[Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)
+
+[Blyx website](https://www.blyx-lang.space/) · [BlyxTorch](https://www.blyx-lang.space/packages/blyxtorch) · [Handbook](https://doc.blyx-lang.space/) · [Community](https://www.blyx-lang.space/community)
+
+Support Rahul’s open-source work through [GitHub Sponsors](https://github.com/sponsors/Rahulchaube1) or [Buy Me a Coffee](https://buymeacoffee.com/rahulchaube).
