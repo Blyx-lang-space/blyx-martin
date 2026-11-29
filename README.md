@@ -6,6 +6,9 @@ Decide whether another RPC attempt fits the remaining end-to-end deadline. This 
 
 Resetting a timeout at each hop lets a retry outlive its caller. Subtract already-spent time and the coming backoff. [gRPC, deadline propagation](https://grpc.io/docs/guides/deadlines/)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-martin](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-martin.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-martin)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-martin** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-martin-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/martin#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-martin-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-martin-starter-0.1.0.zip)
