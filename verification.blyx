@@ -1,0 +1,48 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use martin;
+
+fn martin_verification_matches(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let limit = 0.000000001 + 0.000000001 * at(expected, i) * at(expected, i) / (1.0 + at(expected, i) * at(expected, i));
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+
+pub fn martin_verify_install() -> i64 {
+    let infinity = 1.0e300 * 1.0e300;
+    if !(martin_verification_matches(martin_retry(100.0, [20, 30], 10.0, 35.0, 14.0, 1.0, 1.0, 3.0), [1, 40, 2])) { return 1; }
+    if !(martin_verification_matches(martin_retry(60.0, [50], 8.0, 5.0, 14.0, 1.0, 1.0, 3.0), [0, 2, 2])) { return 2; }
+    if !(martin_verification_matches(martin_retry(100.0, [], 0.0, 5.0, 14.0, 0.0, 1.0, 3.0), [0, 100, 2])) { return 3; }
+    if !(martin_verification_matches(martin_retry(8.0, [-1], 0.0, 1.0, 14.0, 1.0, 1.0, 2.0), [])) { return 4; }
+    if !(martin_verification_matches(martin_retry(infinity, [20, 30], 10.0, 35.0, 14.0, 1.0, 1.0, 3.0), [])) { return 5; }
+    if !(martin_verification_matches(martin_retry(100.0, [infinity], 10.0, 35.0, 14.0, 1.0, 1.0, 3.0), [])) { return 6; }
+    if !(martin_verification_matches(martin_retry(100.0, [20, 30], infinity, 35.0, 14.0, 1.0, 1.0, 3.0), [])) { return 7; }
+    if !(martin_verification_matches(martin_retry(100.0, [20, 30], 10.0, infinity, 14.0, 1.0, 1.0, 3.0), [])) { return 8; }
+    if !(martin_verification_matches(martin_retry(100.0, [20, 30], 10.0, 35.0, infinity, 1.0, 1.0, 3.0), [])) { return 9; }
+    if !(martin_verification_matches(martin_retry(100.0, [20, 30], 10.0, 35.0, 14.0, infinity, 1.0, 3.0), [])) { return 10; }
+    if !(martin_verification_matches(martin_retry(100.0, [20, 30], 10.0, 35.0, 14.0, 1.0, infinity, 3.0), [])) { return 11; }
+    if !(martin_verification_matches(martin_retry(100.0, [20, 30], 10.0, 35.0, 14.0, 1.0, 1.0, infinity), [])) { return 12; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn martin_check_name(code: i64) -> str {
+    if code == 1 { return "martin_retry(100.0, [20, 30], 10.0, 35.0, 14.0, 1.0, 1.0, 3.0) should match [1, 40, 2]"; }
+    if code == 2 { return "martin_retry(60.0, [50], 8.0, 5.0, 14.0, 1.0, 1.0, 3.0) should match [0, 2, 2]"; }
+    if code == 3 { return "martin_retry(100.0, [], 0.0, 5.0, 14.0, 0.0, 1.0, 3.0) should match [0, 100, 2]"; }
+    if code == 4 { return "martin_retry(8.0, [-1], 0.0, 1.0, 14.0, 1.0, 1.0, 2.0) should match []"; }
+    if code == 5 { return "martin_retry(infinity, [20, 30], 10.0, 35.0, 14.0, 1.0, 1.0, 3.0) should match []"; }
+    if code == 6 { return "martin_retry(100.0, [infinity], 10.0, 35.0, 14.0, 1.0, 1.0, 3.0) should match []"; }
+    if code == 7 { return "martin_retry(100.0, [20, 30], infinity, 35.0, 14.0, 1.0, 1.0, 3.0) should match []"; }
+    if code == 8 { return "martin_retry(100.0, [20, 30], 10.0, infinity, 14.0, 1.0, 1.0, 3.0) should match []"; }
+    if code == 9 { return "martin_retry(100.0, [20, 30], 10.0, 35.0, infinity, 1.0, 1.0, 3.0) should match []"; }
+    if code == 10 { return "martin_retry(100.0, [20, 30], 10.0, 35.0, 14.0, infinity, 1.0, 3.0) should match []"; }
+    if code == 11 { return "martin_retry(100.0, [20, 30], 10.0, 35.0, 14.0, 1.0, infinity, 3.0) should match []"; }
+    if code == 12 { return "martin_retry(100.0, [20, 30], 10.0, 35.0, 14.0, 1.0, 1.0, infinity) should match []"; }
+    ""
+}
