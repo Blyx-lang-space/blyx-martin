@@ -1,0 +1,59 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use martin;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn martin_batch_header() -> str { "budget\tstages\twait\tminimum\tstatus\tidempotent\tattempts\tlimit" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn martin_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 8 { return [-1]; }
+    let raw_budget = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_budget) { return [1]; }
+    let budget = text_number(raw_budget);
+    let raw_stages = text_trim(args_at(fields, 1));
+    let stages = batch_numbers(raw_stages);
+    if len(stages) == 0 && raw_stages != "[]" { return [2]; }
+    let raw_wait = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_wait) { return [3]; }
+    let wait = text_number(raw_wait);
+    let raw_minimum = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_minimum) { return [4]; }
+    let minimum = text_number(raw_minimum);
+    let raw_status = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_status) { return [5]; }
+    let status = text_number(raw_status);
+    let raw_idempotent = text_trim(args_at(fields, 5));
+    if !text_is_number(raw_idempotent) { return [6]; }
+    let idempotent = text_number(raw_idempotent);
+    let raw_attempts = text_trim(args_at(fields, 6));
+    if !text_is_number(raw_attempts) { return [7]; }
+    let attempts = text_number(raw_attempts);
+    let raw_limit = text_trim(args_at(fields, 7));
+    if !text_is_number(raw_limit) { return [8]; }
+    let limit = text_number(raw_limit);
+    let result = martin_retry(budget, stages, wait, minimum, status, idempotent, attempts, limit);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
