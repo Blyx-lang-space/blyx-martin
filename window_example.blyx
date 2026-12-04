@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = martin_bind_columns("trace_id\tlimit\tattempts\tidempotent\tstatus\tminimum\twait\tstages\tbudget");
+    let result = martin_bound_record(binding, "request-42\t3.0\t1.0\t1.0\t14.0\t35.0\t10.0\t20,30\t100.0");
+    println!("Bound result");
+    println!(result);
+}
